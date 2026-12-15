@@ -12,19 +12,19 @@
         "pt": "Localizador de zonas"
       },
       "description": {
-        "fr": "Trouve, près du spawn, la zone de chunks (rectangle ou cercle) qui contient le plus de chunks à slimes, de cabanes de sorcière, de géodes d’améthyste ou de générateurs de monstres.",
-        "en": "Finds, near spawn, the chunk area (rectangle or circle) with the most slime chunks, witch huts, amethyst geodes or monster spawners.",
-        "es": "Encuentra, cerca del spawn, la zona de chunks (rectángulo o círculo) con más chunks de slimes, cabañas de bruja, geodas de amatista o generadores de monstruos.",
-        "de": "Findet in Spawnnähe den Chunk-Bereich (Rechteck oder Kreis) mit den meisten Schleim-Chunks, Hexenhütten, Amethystgeoden oder Monsterspawnern.",
-        "it": "Trova, vicino allo spawn, la zona di chunk (rettangolo o cerchio) con più chunk degli slime, capanne della strega, geodi di ametista o generatori di mostri.",
-        "pt": "Encontra, perto do spawn, a zona de chunks (retângulo ou círculo) com mais chunks de slimes, cabanas de bruxa, geodos de ametista ou geradores de monstros."
+        "fr": "Trouve, près du spawn ou sur toute la graine, la zone de chunks (rectangle ou cercle) qui contient le plus de chunks à slimes, de cabanes de sorcière, de géodes d’améthyste ou de générateurs de monstres.",
+        "en": "Finds, near spawn or across the whole seed, the chunk area (rectangle or circle) with the most slime chunks, witch huts, amethyst geodes or monster spawners.",
+        "es": "Encuentra, cerca del spawn o en toda la semilla, la zona de chunks (rectángulo o círculo) con más chunks de slimes, cabañas de bruja, geodas de amatista o generadores de monstruos.",
+        "de": "Findet in Spawnnähe oder im ganzen Seed den Chunk-Bereich (Rechteck oder Kreis) mit den meisten Schleim-Chunks, Hexenhütten, Amethystgeoden oder Monsterspawnern.",
+        "it": "Trova, vicino allo spawn o su tutto il seme, la zona di chunk (rettangolo o cerchio) con più chunk degli slime, capanne della strega, geodi di ametista o generatori di mostri.",
+        "pt": "Encontra, perto do spawn ou em toda a semente, a zona de chunks (retângulo ou círculo) com mais chunks de slimes, cabanas de bruxa, geodos de ametista ou geradores de monstros."
       },
-      "version": "1.2.1",
+      "version": "1.5.0",
       "auteur": "Kubic",
       "icone": "icones/chercheur-zones.png",
-      "fichier": "chercheur-zones-1.2.1.kubicext",
-      "taille": 43712,
-      "sha256": "94da3e61ce0179debdc41e5fa3364c6ed4713e77b2c1ddc097319fe062d0ec98",
+      "fichier": "chercheur-zones-1.5.0.kubicext",
+      "taille": 76683,
+      "sha256": "c5329d5a0acd2c7a987338c4396ebf6ee7a58bccbe27fae4b409fe42dbbfa807",
       "permissions": [
         "mondes"
       ],
@@ -259,12 +259,12 @@
         "it": "Prova gli ornamenti dell’armatura sul tuo skin, pezzo per pezzo, con le texture della tua versione del gioco.",
         "pt": "Experimente os revestimentos de armadura no seu skin, peça a peça, com as texturas da sua versão do jogo."
       },
-      "version": "1.3.0",
+      "version": "1.3.1",
       "auteur": "Kubic",
       "icone": "icones/testeur-garnitures.png",
-      "fichier": "testeur-garnitures-1.3.0.kubicext",
-      "taille": 26698,
-      "sha256": "b57aec674b4ba8439d271da5ecb72d3ac6b576475b746ac9afa131fde3b4d684",
+      "fichier": "testeur-garnitures-1.3.1.kubicext",
+      "taille": 26892,
+      "sha256": "9409e610a912169814c16e604229bc98982c6c5095735d434d57154a8623caec",
       "permissions": [
         "skin",
         "textures"
