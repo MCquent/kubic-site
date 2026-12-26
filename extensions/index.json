@@ -48,12 +48,12 @@
         "it": "Componi uno stendardo motivo dopo motivo, guardalo su uno scudo e ottieni il comando o i passaggi al telaio per la tua versione del gioco.",
         "pt": "Componha um estandarte padrão a padrão, veja-o num escudo e obtenha o comando ou os passos no tear para a sua versão do jogo."
       },
-      "version": "1.1.0",
+      "version": "1.1.1",
       "auteur": "Kubic",
       "icone": "icones/createur-bannieres.png",
-      "fichier": "createur-bannieres-1.1.0.kubicext",
-      "taille": 37162,
-      "sha256": "328ea5e5f233d77da7ee47bd00f4253ae630bae633a5de958bf4c4d9456c6f51",
+      "fichier": "createur-bannieres-1.1.1.kubicext",
+      "taille": 37400,
+      "sha256": "52c4156aeb741eef292aae6e53d809d14a031025bcfba915e9ccb9450935500e",
       "permissions": [
         "textures",
         "enregistrer"

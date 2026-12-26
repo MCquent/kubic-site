@@ -6,8 +6,14 @@ Site statique : aucune dépendance, aucun build. Hébergé sur **GitHub Pages** 
 
 ```
 index.html              la page, en anglais (langue par défaut)
+extensions.html         les extensions — cartes tirées de extensions/index.json
+themes.html             les thèmes : habillages livrés, thèmes à télécharger, faire le sien
 legal.html              mentions légales et confidentialité
 version.json            la version publiée — lue par la page ET par l'application
+extensions/             le catalogue d'extensions que Kubic lit (index.json, .kubicext, icones/)
+themes/                 les thèmes à télécharger (index.json, un .zip par thème)
+robots.txt              ouvre tout le site aux moteurs de recherche et donne l'adresse du plan du site
+sitemap.xml             les pages du site, pour les moteurs de recherche
 favicon.ico             icône de l'application
 assets/css/style.css    thème sombre / clair, repris des variables de l'application
 assets/js/i18n.js       moteur de langue
@@ -18,9 +24,40 @@ assets/viewer/          le plan montré en 3D, exporté par l'application, et so
 assets/img/             icône, og.png (aperçu de partage 1200×630), textures du jeu
 .nojekyll               dit à GitHub Pages de servir les fichiers tels quels
 CNAME                   le domaine du site (kubicmc.com), écrit par GitHub — à garder
-downloads/              copie locale de l'installeur, pour publier-site.js — à ne PAS envoyer
-                        sur GitHub (l'installeur va dans une Release)
+downloads/              copie locale de l'installeur et des paquets macOS/Linux, pour
+                        publier-site.js — à ne PAS envoyer sur GitHub (ils vont dans une Release)
+.claude/                réglage de l'aperçu local (launch.json) — à ne PAS envoyer non plus
 ```
+
+## Extensions et thèmes
+
+Les deux pages ne contiennent aucune liste écrite à la main : `assets/js/catalogue.js` lit
+`extensions/index.json` et `themes/index.json` et dessine une carte par entrée, dans la langue du
+visiteur (nom et description sont dans les six langues dans ces fichiers). Ajouter ou mettre à jour
+une extension ou un thème ne demande donc pas de toucher au HTML.
+
+- **Extensions** — dans le projet de l'application : `tools/construire-extensions.js`, puis copier
+  **tout le contenu** de `extensions/dist/` dans `extensions/` ici (l'ancien `.kubicext` d'une
+  extension mise à jour peut partir). C'est **le même catalogue** que Kubic lit dans son onglet
+  Extensions (`https://kubicmc.com/extensions/index.json`) : tant qu'il n'est pas en ligne, l'onglet
+  dit « pas encore en ligne ». Une nouvelle version d'une extension = monter sa `version` dans son
+  `extension.json` ; Kubic propose alors « Mettre à jour ».
+  Une extension dont la `version` n'a pas bougé **garde son paquet déjà en ligne** et son entrée
+  d'`index.json`, même si la reconstruction donne un autre fichier : sinon son contenu changerait
+  sans que Kubic propose de mise à jour (12 déc. 2026 : le `skin3d.js` commun avait changé, l'éditeur
+  de skin et le créateur d'élytres sont restés en 1.1.0 avec leurs paquets du 13 nov.).
+- **Thèmes** — `tools/themes-site.js "<ce dossier>"` (projet de l'application) écrit Océan, Forêt
+  et Améthyste (couleurs seules, contraste vérifié), puis **ajoute au catalogue tout autre `.zip`
+  posé dans `themes/`** : nom, auteur et version de son `theme.json`, couleurs relues dans son
+  `theme.css`, image de fond (`images/fond.*`) copiée dans `themes/apercus/` pour l'aperçu.
+  **Un `.zip` déposé à la main n'apparaît sur la page qu'après avoir relancé l'outil** : la page ne
+  peut pas lister un dossier, elle lit `themes/index.json`. Kitagawa et Quintuplées y sont depuis le
+  30 oct. 2026 ; leurs images (mangas) ne sont pas à nous — à retirer si un ayant droit le demande.
+- **Les habillages livrés** (Aucun, Encre, Braise, Épure, Indigo) sont décrits dans `themes.html`,
+  leurs couleurs dans l'attribut `data-palette` de chaque carte — à reprendre de `app.css` si elles
+  changent.
+- Ouvertes par double-clic, les deux pages ne peuvent pas lire leurs catalogues (le navigateur
+  refuse) : elles le disent et renvoient aux dossiers. Voir « Prévisualiser en local ».
 
 ## Publier une nouvelle version
 
@@ -28,24 +65,58 @@ Une seule source : [`version.json`](version.json). La page en tire le numéro, l
 le lien, l'empreinte SHA-256 et les nouveautés ; l'application y cherche ses mises à jour.
 
 1. Dans le projet de l'application : construire (`tools/construire.js`), puis vérifier
-   (`tools/verifier-paquet.mjs`).
+   (`tools/verifier-paquet.mjs`), puis empaqueter macOS et Linux (`tools/paquets-unix.js`,
+   qui reprend les fichiers de cette construction Windows).
 2. Ici, dans `version.json` : `version`, `date` (AAAA-MM-JJ), `notes` (en français, ce
    qu'affiche l'application) et leurs traductions pour le site : `notes_en`, `notes_es`,
    `notes_de`, `notes_it`, `notes_pt` (une traduction absente retombe sur l'anglais). Et `url`,
    le lien de la future Release :
-   `https://github.com/MCquent/kubic/releases/download/v<version>/Kubic-Setup-<version>.exe`.
-3. `tools/publier-site.js "<ce dossier>"` copie l'installeur dans `downloads/` et écrit
-   l'empreinte et la taille exactes — l'application refuse un installeur dont l'empreinte ne
-   correspond pas. Mettre l'ancien `.exe` de `downloads/` à la corbeille (il reste dans `dist/`).
+   `https://github.com/MCquent/kubic/releases/download/v<version>/Kubic-Setup-<version>.exe`,
+   ainsi que `paquets` : une entrée par fichier macOS et Linux (`mac-arm64`, `mac-x64`,
+   `linux-deb`, `linux-tar`), chacune avec le lien du fichier dans la même Release. Le plus
+   simple : copier `tools/notes-<version précédente>.js` du projet et l'adapter.
+3. `tools/publier-site.js "<ce dossier>"` copie l'installeur et les quatre paquets dans
+   `downloads/` et écrit leurs empreintes et leurs tailles exactes — l'application refuse un
+   installeur dont l'empreinte ne correspond pas. Mettre les anciens fichiers de `downloads/` à
+   la corbeille (ils restent dans `dist/`), **sauf la 1.2.0** : celle de `dist/` n'est pas celle
+   qui a été publiée, `downloads/` en a la seule copie.
+   Puis `tools/valeurs-secours.js "<ce dossier>"` remet à jour les valeurs écrites en dur dans la
+   page, et `tools/verifier-site.js "<ce dossier>"` ouvre le site dans une fenêtre cachée, dans les
+   six langues, contrôle les liens et les empreintes, et **donne la liste des fichiers à envoyer**.
 4. Sur GitHub, **d'abord** la Release, dans le dépôt `MCquent/kubic` : « Releases → Draft a
-   new release », tag `v<version>`, joindre le `.exe` de `downloads/`, Publish. **Ensuite**
-   `version.json`, dans `MCquent/kubic-site` (« Add file → Upload files » remplace l'ancien) :
-   dans cet ordre, le lien annoncé existe toujours.
+   new release », tag `v<version>`, joindre **les cinq fichiers** de cette version qui sont dans
+   `downloads/` (le `.exe`, les deux `.zip` macOS, le `.deb` et le `.tar.gz`), Publish.
+   **Ensuite** le site, dans `MCquent/kubic-site` (« Add file → Upload files » remplace les
+   anciens) : dans cet ordre, les liens annoncés existent toujours.
+   **Une nouvelle Release à chaque fois** : ne pas modifier l'ancienne en changeant son tag. Le tag
+   est dans l'adresse des fichiers ; le passer de `v1.3.4` à `v1.3.5` a cassé les quatre liens
+   macOS et Linux du site (décembre 2026).
+
+Sur macOS et Linux, l'application ne s'installe pas toute seule : elle lit la même
+`version.json`, annonce la nouvelle version et ouvre la section Téléchargement du site.
 
 C'est tout : plus d'objet `RELEASE` à recopier dans `main.js` (le commentaire en tête de
 `publier-site.js` qui en parle est périmé). Les valeurs écrites dans `index.html` (« 1.2.0 »,
 « 116 MB », la date, l'empreinte, le nom du fichier) ne servent que sans JavaScript ou en ouvrant
-la page par double-clic ; on peut les remettre à jour par un rechercher-remplacer, sans urgence.
+la page par double-clic ; `tools/valeurs-secours.js` les remet d'accord avec `version.json`.
+
+## Référencement
+
+Le nom à faire trouver est **« Kubic Client »** : « Kubic » seul est déjà pris (un jeu de puzzle,
+openSUSE Kubic) et les moteurs le corrigent en « cubic ». Il est écrit dans le titre, la
+description et l'accroche de la page, dans les six langues (`meta.title`, `meta.description`,
+`hero.lead`), et dans les balises de partage.
+
+- **Fiche JSON-LD** en fin de `<head>` d'`index.html` : le nom du site (`WebSite`) et la fiche
+  du logiciel (`SoftwareApplication` : gratuit, Windows, macOS et Linux, lien vers la dernière Release). Elle ne
+  porte pas de numéro de version : rien à y changer à chaque publication.
+- **`robots.txt`** et **`sitemap.xml`** à la racine. Dans `sitemap.xml`, `lastmod` peut suivre la
+  date de la dernière modification d'une page — sans urgence.
+- **Déclarer le site** (une fois) : Google Search Console, propriété « Domaine » `kubicmc.com`
+  (un enregistrement TXT chez Porkbun, sans toucher aux autres), puis « Demander l'indexation »
+  et envoi de `https://kubicmc.com/sitemap.xml` ; Bing Webmaster Tools l'importe en un clic.
+- **Des liens** vers kubicmc.com avec les mots « Kubic Client » : le champ *Website* et la
+  description du dépôt GitHub, les posts, les vidéos.
 
 ## Le visionneur 3D
 
@@ -171,6 +242,12 @@ Le double-clic sur `index.html` suffit pour la mise en page, mais un navigateur 
 n'affiche pas les nouveautés. Pour tout voir, servir le dossier en HTTP — par exemple avec
 l'extension *Live Server* de VS Code, ou `npx --yes serve .` si Node.js est installé.
 
+Sans Node.js, l'Electron du projet de l'application fait l'affaire (PowerShell) :
+
+    $env:ELECTRON_RUN_AS_NODE='1'; & '<projet>\node_modules\electron\dist\electron.exe' '<projet>\tools\servir-site.js' '<ce dossier>' 8080
+
+puis http://127.0.0.1:8080/. Le serveur n'écoute que sur la machine.
+
 ## Détails utiles
 
 - **Thème** — sombre par défaut, bouton lune/soleil, choix mémorisé ; la préférence système est
@@ -191,3 +268,26 @@ l'extension *Live Server* de VS Code, ou `npx --yes serve .` si Node.js est inst
   prévoir.
 - Contrastes vérifiés : tous les textes à lire dépassent 4,5:1 dans les deux thèmes (`--txt-4`
   est réservé au décor des maquettes).
+
+## Refonte de novembre 2026
+
+Le site a pris une nouvelle apparence le 10 novembre 2026 : fond noir violacé, violet en accent,
+grand titre « Kubic Client », captures de l'application en perspective, bandeau final et pied de
+page simplifié. Ce qui a changé de nature :
+
+- **Captures de l'application** — `assets/img/app-servers.webp`, `app-schematics.webp` et
+  `app-launcher.webp` (1800 × 1125) remplacent les maquettes HTML du haut de page et du launcher.
+  Ce sont de vraies vues de Kubic, en anglais, avec l'habillage par défaut ; les chemins
+  personnels y sont remplacés par `C:\Users\you\…`. Pour les refaire après un changement de
+  l'interface : reprendre une vue de chaque écran à cette taille et les enregistrer sous ces noms.
+- **Largeur** — la page suit la fenêtre (`--wrap` : 88 % de sa largeur, de 1180 à 2100 px) et la
+  taille du texte monte avec elle sur les grands écrans (`html { font-size: clamp(…) }`). Les
+  mesures qui doivent suivre sont en `rem`, pas en pixels.
+- **Barre** — Accueil, Fonctionnalités, Extensions, Thèmes, Téléchargement, FAQ. Sur l'accueil,
+  la rubrique à l'écran est marquée (`data-spy` sur les liens, fin de la partie « navigation » de
+  `main.js`). Sous 1120 px de large, le menu passe en bouton : au-dessus, la barre tient dans les
+  six langues.
+- **Pied** — Mentions légales, Politique de confidentialité (`legal.html#privacy`), FAQ, Contact,
+  GitHub et l'e-mail. Pour ajouter Discord, YouTube ou X : une icône dans la planche `<svg
+  class="sprite">` et un lien dans `.foot-social`, sur les quatre pages.
+- **Textes** — les clés de la refonte sont en fin de chaque `assets/js/lang/<code>.js`.

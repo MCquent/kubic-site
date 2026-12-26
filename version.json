@@ -1,83 +1,119 @@
 {
-  "version": "1.3.5",
-  "url": "https://github.com/MCquent/kubic/releases/download/v1.3.5/Kubic-Setup-1.3.5.exe",
-  "sha256": "34cf6d6feda8ed0360b9536760bf73ce73efc4b2e2e475978224fcb41588fed4",
-  "taille": 121595237,
-  "date": "2026-11-13",
+  "version": "1.3.6",
+  "url": "https://github.com/MCquent/kubic/releases/download/v1.3.6/Kubic-Setup-1.3.6.exe",
+  "sha256": "d3164ff51264a9059e2adf2c3630df3d2b6bd98ae2bccdcf7f2d0236ce257f82",
+  "taille": 121718015,
+  "date": "2026-12-26",
   "paquets": {
     "mac-arm64": {
-      "url": "https://github.com/MCquent/kubic/releases/download/v1.3.4/Kubic-1.3.4-mac-arm64.zip",
-      "sha256": "f2c4add17d10624a0266e9f29c5aaf7b5825129d6dc6d8db8114ecc28a83abd5",
-      "taille": 153157850
+      "url": "https://github.com/MCquent/kubic/releases/download/v1.3.6/Kubic-1.3.6-mac-arm64.zip",
+      "sha256": "933229fcbefdd763c008c2bee93b813b2edb5ec619eb6afeed9afcbbd6a07bf6",
+      "taille": 154280389
     },
     "mac-x64": {
-      "url": "https://github.com/MCquent/kubic/releases/download/v1.3.4/Kubic-1.3.4-mac-x64.zip",
-      "sha256": "5fd263e94929c2895fe848432b5d6083766c1542d21c29cbf34a390eeefbcc4e",
-      "taille": 156655672
+      "url": "https://github.com/MCquent/kubic/releases/download/v1.3.6/Kubic-1.3.6-mac-x64.zip",
+      "sha256": "20e76578446438d32556fb00341bc7043938b70d0e3d28ddf9da887fd579dda0",
+      "taille": 159266238
     },
     "linux-deb": {
-      "url": "https://github.com/MCquent/kubic/releases/download/v1.3.4/Kubic-1.3.4-linux-amd64.deb",
-      "sha256": "3e7428dbdaad093fe3f13ac808b6def09ce31d06fe674d532eb43399de8c7f78",
-      "taille": 154803398
+      "url": "https://github.com/MCquent/kubic/releases/download/v1.3.6/Kubic-1.3.6-linux-amd64.deb",
+      "sha256": "4ea2e99c8e9fb3402888a4db0db73323e61b279f434bd3c92e9be67fbdd41669",
+      "taille": 155029202
     },
     "linux-tar": {
-      "url": "https://github.com/MCquent/kubic/releases/download/v1.3.4/Kubic-1.3.4-linux-x64.tar.gz",
-      "sha256": "4680f76687680564270fafcbdf0e089266fe1120e5c43e4ae317fb626939c60e",
-      "taille": 154576629
+      "url": "https://github.com/MCquent/kubic/releases/download/v1.3.6/Kubic-1.3.6-linux-x64.tar.gz",
+      "sha256": "2015e95a66805ab5e8d930e69ef98e0dbe7e5647fff62c78d534aea922d15bcc",
+      "taille": 154801476
     }
   },
   "notes": [
-    "Kubic arrive sur macOS (puces Apple et Intel) et sur Linux (.deb pour Ubuntu, Debian et Mint, .tar.gz pour les autres) — premières versions, en bêta",
-    "Nouvelle extension, le Créateur de mondes : dessinez votre carte au pinceau, biome par biome, et Kubic la crée comme un monde neuf dans l’instance de votre choix — un monde existant n’est jamais modifié",
-    "Serveurs : jusqu’à 8 en même temps au lieu de 2 — leur suivi processeur et mémoire est partagé, l’application ne ralentit pas",
-    "Serveurs : un monde joué avec un mod puis posé sur un serveur sans ce mod garde ses règles — Kubic retire au démarrage les règles du mod absent, qui faisaient remettre toutes les règles du monde par défaut",
-    "Aperçu : la fréquence du processeur à côté de son nombre de cœurs — celle du moment quand le serveur tourne",
-    "Inventaire des joueurs dessiné comme dans le jeu : blocs en 3D (coffres, boîtes de Shulker, têtes, lits…), police du jeu, barre d’usure, reflet des enchantements et infobulle au survol",
-    "Inventaire : les silhouettes des cases d’armure vides réapparaissent en 1.21.2 et après"
+    "NeoForge : ses instances se lancent enfin — elles s’installaient, puis ne démarraient pas. Vérifié de la 1.20.1 à la 26.3",
+    "Retirer un modpack d’une instance (Contenu → Modpacks → Installés) : ses mods et ses réglages partent, vos mondes et ce que vous avez ajouté restent. « Retrouver un modpack » reconnaît ceux installés avant cette version",
+    "Profil d’un joueur : son client (Fabric, Forge, Lunar Client…) et les mods que son jeu annonce à votre serveur",
+    "Serveurs : refusez les clients de triche et les mods de votre choix — expulser, bannir ou seulement être prévenu. Rien n’est bloqué au départ, et un client qui cache son nom reste invisible",
+    "Bannir un joueur le retire aussi de la whitelist",
+    "Carte des serveurs et des instances : elle lit les mondes de la 26.3, ne charge plus sans fin et montre le sol du Nether au lieu de son plafond",
+    "Schematics : un œil pour masquer un matériau dans la vue 3D, des vignettes en 3D, et un plan, son dossier ou un .zip à copier d’un clic pour le partager",
+    "Changer une instance de version : la durée est annoncée avant de commencer, et la sauvegarde d’une instance va environ quatre fois plus vite. Fermer Kubic pendant un long travail vous prévient d’abord",
+    "Extension Créateur de bannières : le bouton « Au hasard » reste sous la souris d’un clic à l’autre",
+    "Arrivé avec la 1.3.5 : changez la version d’une instance avec ses mods — ceux qui n’existent pas pour la nouvelle version sont désactivés, rien n’est effacé",
+    "Arrivé avec la 1.3.5 : tous les mods d’une instance mis à jour en un clic, et un jeu qui plante expliqué, avec le mod en cause à désactiver avant de relancer",
+    "Arrivé avec la 1.3.5 : Profil redessiné, plusieurs instances d’une même version chacune dans son dossier, et serveurs Paper, Purpur et Folia au-delà de 32 chunks",
+    "Mac : l’application est signée en entier, pour ne plus être dite « endommagée », et les versions du jeu jusqu’à la 1.18.2 devraient maintenant s’y lancer — toujours en bêta : écrivez-nous si quelque chose coince"
   ],
   "notes_en": [
-    "Kubic comes to macOS (Apple silicon and Intel) and Linux (.deb for Ubuntu, Debian and Mint, .tar.gz for the others) — first versions, in beta",
-    "New extension, the World Creator: paint your map with a brush, biome by biome, and Kubic creates it as a new world in the instance of your choice — an existing world is never changed",
-    "Servers: up to 8 at once instead of 2 — their CPU and memory tracking is shared, so the app does not slow down",
-    "Servers: a world played with a mod, then moved to a server without that mod, keeps its rules — at startup Kubic removes the missing mod’s rules, which made every rule of the world go back to its default",
-    "Overview: the CPU frequency next to its core count — the current one while the server runs",
-    "Player inventories drawn as in the game: 3D blocks (chests, shulker boxes, heads, beds…), the game font, durability bar, enchantment glint and a tooltip on hover",
-    "Inventory: the outlines of empty armour slots are back in 1.21.2 and later"
+    "NeoForge: its instances finally start — they installed, then would not launch. Checked from 1.20.1 to 26.3",
+    "Remove a modpack from an instance (Content → Modpacks → Installed): its mods and settings go, your worlds and whatever you added stay. “Find an existing modpack” recognises the ones installed before this version",
+    "A player’s profile: their client (Fabric, Forge, Lunar Client…) and the mods their game announces to your server",
+    "Servers: refuse cheat clients and the mods you choose — kick, ban or just be notified. Nothing is blocked to begin with, and a client that hides its name stays invisible",
+    "Banning a player also removes them from the whitelist",
+    "Map of servers and instances: it reads 26.3 worlds, no longer loads forever, and shows the floor of the Nether instead of its ceiling",
+    "Schematics: an eye to hide a material in the 3D view, 3D thumbnails, and a plan, its folder or a .zip to copy in one click for sharing",
+    "Changing an instance’s version: the time it will take is announced before it starts, and backing up an instance is about four times faster. Closing Kubic during a long task warns you first",
+    "Banner maker extension: the “Random” button stays under the mouse from one click to the next",
+    "Came with 1.3.5: change an instance’s version along with its mods — the ones that do not exist for the new version are disabled, nothing is deleted",
+    "Came with 1.3.5: every mod of an instance updated in one click, and an explanation when the game crashes, with the mod at fault to disable before relaunching",
+    "Came with 1.3.5: redesigned Profile, several instances of the same version each in its own folder, and Paper, Purpur and Folia servers beyond 32 chunks",
+    "Mac: the app is now fully signed, so it should no longer be called “damaged”, and game versions up to 1.18.2 should now start — still in beta: write to us if something goes wrong"
   ],
   "notes_es": [
-    "Kubic llega a macOS (chips de Apple e Intel) y a Linux (.deb para Ubuntu, Debian y Mint, .tar.gz para las demás) — primeras versiones, en beta",
-    "Nueva extensión, el Creador de mundos: dibuje su mapa con un pincel, bioma a bioma, y Kubic lo crea como un mundo nuevo en la instancia que elija — un mundo existente nunca se modifica",
-    "Servidores: hasta 8 a la vez en lugar de 2 — su seguimiento de procesador y memoria es compartido, la aplicación no se ralentiza",
-    "Servidores: un mundo jugado con un mod y llevado después a un servidor sin ese mod conserva sus reglas — al arrancar, Kubic quita las reglas del mod ausente, que devolvían todas las reglas del mundo a su valor por defecto",
-    "Resumen: la frecuencia del procesador junto a su número de núcleos — la del momento mientras el servidor funciona",
-    "Inventarios de los jugadores dibujados como en el juego: bloques en 3D (cofres, cajas de shulker, cabezas, camas…), la fuente del juego, barra de durabilidad, brillo de los encantamientos y descripción al pasar el ratón",
-    "Inventario: las siluetas de las casillas de armadura vacías vuelven en 1.21.2 y posteriores"
+    "NeoForge: sus instancias por fin arrancan — se instalaban, pero no llegaban a iniciarse. Comprobado de la 1.20.1 a la 26.3",
+    "Quitar un modpack de una instancia (Contenido → Modpacks → Instalados): los mods y ajustes del modpack se van; los mundos y todo lo que usted añadió se quedan. «Encontrar un modpack existente» reconoce los instalados antes de esta versión",
+    "Perfil de un jugador: su cliente (Fabric, Forge, Lunar Client…) y los mods que su juego anuncia al servidor",
+    "Servidores: rechace los clientes de trampas y los mods que elija — expulsar, banear o solo recibir un aviso. Al principio no se bloquea nada, y un cliente que oculta su nombre sigue siendo invisible",
+    "Banear a un jugador también lo quita de la lista blanca",
+    "Mapa de los servidores y de las instancias: lee los mundos de la 26.3, ya no se queda cargando sin fin y muestra el suelo del Nether en lugar de su techo",
+    "Schematics: un ojo para ocultar un material en la vista 3D, miniaturas en 3D, y un plano, su carpeta o un .zip que se copian con un clic para compartirlos",
+    "Cambiar una instancia de versión: la duración se anuncia antes de empezar, y la copia de seguridad de una instancia es unas cuatro veces más rápida. Cerrar Kubic durante un trabajo largo avisa primero",
+    "Extensión Creador de estandartes: el botón «Al azar» se queda bajo el ratón de un clic a otro",
+    "Llegó con la 1.3.5: cambie la versión de una instancia junto con sus mods — los que no existen para la nueva versión se desactivan, no se borra nada",
+    "Llegó con la 1.3.5: todos los mods de una instancia actualizados con un clic, y una explicación cuando el juego falla, con el mod culpable para desactivarlo antes de volver a iniciar",
+    "Llegó con la 1.3.5: Perfil rediseñado, varias instancias de la misma versión, cada una en su carpeta, y servidores Paper, Purpur y Folia más allá de 32 chunks",
+    "Mac: la aplicación está firmada por completo, para que ya no aparezca como «dañada», y las versiones del juego hasta la 1.18.2 ya deberían iniciarse — sigue en beta: escríbanos si algo falla"
   ],
   "notes_de": [
-    "Kubic gibt es jetzt für macOS (Apple-Chips und Intel) und Linux (.deb für Ubuntu, Debian und Mint, .tar.gz für die anderen) — erste Versionen, als Beta",
-    "Neue Erweiterung, der Weltenersteller: Malen Sie Ihre Karte mit dem Pinsel, Biom für Biom, und Kubic legt sie als neue Welt in der Instanz Ihrer Wahl an — eine bestehende Welt wird nie verändert",
-    "Server: bis zu 8 gleichzeitig statt 2 — die Prozessor- und Speicherüberwachung wird geteilt, die App wird nicht langsamer",
-    "Server: Eine mit einem Mod gespielte Welt, die auf einen Server ohne diesen Mod kommt, behält ihre Regeln — Kubic entfernt beim Start die Regeln des fehlenden Mods, durch die alle Regeln der Welt auf ihre Standardwerte zurückfielen",
-    "Übersicht: die Prozessorfrequenz neben der Zahl der Kerne — die aktuelle, solange der Server läuft",
-    "Spielerinventare wie im Spiel gezeichnet: 3D-Blöcke (Truhen, Shulker-Kisten, Köpfe, Betten…), die Schrift des Spiels, Haltbarkeitsbalken, Verzauberungsglanz und ein Tooltip beim Darüberfahren",
-    "Inventar: die Umrisse leerer Rüstungsplätze sind ab 1.21.2 wieder da"
+    "NeoForge: Die Instanzen starten endlich — bisher ließen sie sich installieren, aber nicht starten. Geprüft von 1.20.1 bis 26.3",
+    "Ein Modpack aus einer Instanz entfernen (Inhalt → Modpacks → Installiert): Seine Mods und Einstellungen verschwinden, Ihre Welten und alles, was Sie hinzugefügt haben, bleiben. „Vorhandenes Modpack finden“ erkennt die, die vor dieser Version installiert wurden",
+    "Profil eines Spielers: sein Client (Fabric, Forge, Lunar Client…) und die Mods, die sein Spiel dem Server meldet",
+    "Server: Lehnen Sie Cheat-Clients und Mods Ihrer Wahl ab — kicken, sperren oder nur melden lassen. Anfangs wird nichts blockiert, und ein Client, der seinen Namen verbirgt, bleibt unsichtbar",
+    "Wer gesperrt wird, verschwindet auch von der Whitelist",
+    "Karte der Server und Instanzen: Sie liest Welten der 26.3, lädt nicht mehr endlos und zeigt den Boden des Nethers statt seiner Decke",
+    "Schematics: ein Auge, um ein Material in der 3D-Ansicht auszublenden, 3D-Vorschaubilder, und ein Plan, sein Ordner oder eine .zip lassen sich zum Teilen mit einem Klick kopieren",
+    "Version einer Instanz wechseln: Die Dauer wird vorher angezeigt, und die Sicherung einer Instanz läuft etwa viermal so schnell. Wer Kubic während einer langen Aufgabe schließt, wird vorher gewarnt",
+    "Erweiterung Banner-Editor: Die Schaltfläche „Zufällig“ bleibt von Klick zu Klick unter der Maus",
+    "Kam mit 1.3.5: Wechseln Sie die Version einer Instanz samt ihrer Mods — was es für die neue Version nicht gibt, wird deaktiviert, gelöscht wird nichts",
+    "Kam mit 1.3.5: alle Mods einer Instanz mit einem Klick aktualisieren, und eine Erklärung, wenn das Spiel abstürzt — samt dem schuldigen Mod, den Sie vor dem Neustart deaktivieren können",
+    "Kam mit 1.3.5: neu gestaltetes Profil, mehrere Instanzen derselben Version mit je eigenem Ordner, und Paper-, Purpur- und Folia-Server über 32 Chunks hinaus",
+    "Mac: Die App ist jetzt vollständig signiert und sollte nicht mehr als „beschädigt“ gelten, und Spielversionen bis 1.18.2 sollten jetzt starten — weiterhin Beta: Schreiben Sie uns, wenn etwas nicht klappt"
   ],
   "notes_it": [
-    "Kubic arriva su macOS (chip Apple e Intel) e su Linux (.deb per Ubuntu, Debian e Mint, .tar.gz per le altre) — prime versioni, in beta",
-    "Nuova estensione, il Creatore di mondi: dipingi la tua mappa col pennello, bioma per bioma, e Kubic la crea come un mondo nuovo nell’istanza che scegli — un mondo esistente non viene mai modificato",
-    "Server: fino a 8 contemporaneamente invece di 2 — il monitoraggio di processore e memoria è condiviso, l’app non rallenta",
-    "Server: un mondo giocato con una mod e poi spostato su un server senza quella mod conserva le sue regole — all’avvio Kubic toglie le regole della mod mancante, che riportavano tutte le regole del mondo ai valori predefiniti",
-    "Panoramica: la frequenza del processore accanto al numero di core — quella del momento mentre il server è acceso",
-    "Inventari dei giocatori disegnati come nel gioco: blocchi in 3D (bauli, scatole di shulker, teste, letti…), il carattere del gioco, barra di durabilità, bagliore degli incantesimi e descrizione al passaggio del mouse",
-    "Inventario: le sagome degli slot dell’armatura vuoti ricompaiono dalla 1.21.2 in poi"
+    "NeoForge: le sue istanze finalmente si avviano — si installavano, poi non partivano. Verificato dalla 1.20.1 alla 26.3",
+    "Rimuovere un modpack da un’istanza (Contenuto → Modpack → Installati): le mod e le impostazioni del modpack se ne vanno, i tuoi mondi e ciò che hai aggiunto restano. «Ritrova un modpack» riconosce quelli installati prima di questa versione",
+    "Profilo di un giocatore: il suo client (Fabric, Forge, Lunar Client…) e le mod che il suo gioco annuncia al server",
+    "Server: rifiuta i client di cheat e le mod che scegli — espellere, bannare o solo essere avvisato. All’inizio non è bloccato nulla, e un client che nasconde il suo nome resta invisibile",
+    "Bannare un giocatore lo toglie anche dalla whitelist",
+    "Mappa dei server e delle istanze: legge i mondi della 26.3, non resta più a caricare all’infinito e mostra il pavimento del Nether invece del soffitto",
+    "Schematic: un occhio per nascondere un materiale nella vista 3D, miniature in 3D, e uno schema, la sua cartella o uno .zip da copiare con un clic per condividerli",
+    "Cambiare versione a un’istanza: la durata è annunciata prima di iniziare, e il backup di un’istanza è circa quattro volte più veloce. Chiudere Kubic durante un lavoro lungo ti avvisa prima",
+    "Estensione Creatore di stendardi: il pulsante «A caso» resta sotto il mouse da un clic all’altro",
+    "Arrivato con la 1.3.5: cambia la versione di un’istanza insieme alle sue mod — quelle che non esistono per la nuova versione vengono disattivate, nulla viene cancellato",
+    "Arrivato con la 1.3.5: tutte le mod di un’istanza aggiornate con un clic, e una spiegazione quando il gioco va in crash, con la mod responsabile da disattivare prima di riavviare",
+    "Arrivato con la 1.3.5: Profilo ridisegnato, più istanze della stessa versione, ognuna nella sua cartella, e server Paper, Purpur e Folia oltre i 32 chunk",
+    "Mac: l’app è firmata per intero, per non risultare più «danneggiata», e le versioni del gioco fino alla 1.18.2 ora dovrebbero avviarsi — ancora in beta: scrivici se qualcosa non va"
   ],
   "notes_pt": [
-    "O Kubic chega ao macOS (chips Apple e Intel) e ao Linux (.deb para Ubuntu, Debian e Mint, .tar.gz para as outras) — primeiras versões, em beta",
-    "Nova extensão, o Criador de mundos: desenhe o seu mapa com um pincel, bioma a bioma, e o Kubic cria-o como um mundo novo na instância que escolher — um mundo existente nunca é alterado",
-    "Servidores: até 8 ao mesmo tempo em vez de 2 — a monitorização de processador e memória é partilhada, a aplicação não fica mais lenta",
-    "Servidores: um mundo jogado com um mod e depois levado para um servidor sem esse mod mantém as suas regras — ao arrancar, o Kubic retira as regras do mod em falta, que faziam voltar todas as regras do mundo aos valores predefinidos",
-    "Visão geral: a frequência do processador ao lado do número de núcleos — a do momento enquanto o servidor está ligado",
-    "Inventários dos jogadores desenhados como no jogo: blocos em 3D (baús, caixas de shulker, cabeças, camas…), o tipo de letra do jogo, barra de durabilidade, brilho dos encantamentos e descrição ao passar o rato",
-    "Inventário: as silhuetas das ranhuras de armadura vazias voltam na 1.21.2 e posteriores"
+    "NeoForge: estas instâncias arrancam finalmente — instalavam-se, mas não iniciavam. Verificado da 1.20.1 à 26.3",
+    "Remover um modpack de uma instância (Conteúdo → Modpacks → Instalados): os mods e as definições do modpack saem, os seus mundos e o que acrescentou ficam. «Encontrar um modpack existente» reconhece os instalados antes desta versão",
+    "Perfil de um jogador: o cliente dele (Fabric, Forge, Lunar Client…) e os mods que o jogo dele anuncia ao servidor",
+    "Servidores: recuse os clientes de batota e os mods que escolher — expulsar, banir ou só ser avisado. No início nada é bloqueado, e um cliente que esconde o nome continua invisível",
+    "Banir um jogador também o retira da lista branca",
+    "Mapa dos servidores e das instâncias: lê os mundos da 26.3, já não fica a carregar sem fim e mostra o chão do Nether em vez do teto",
+    "Schematics: um olho para ocultar um material na vista 3D, miniaturas em 3D, e um plano, a sua pasta ou um .zip para copiar com um clique e partilhar",
+    "Mudar a versão de uma instância: a duração é anunciada antes de começar, e a cópia de segurança de uma instância é cerca de quatro vezes mais rápida. Fechar o Kubic durante um trabalho longo avisa primeiro",
+    "Extensão Criador de estandartes: o botão «Ao acaso» fica debaixo do rato de um clique para o outro",
+    "Chegou com a 1.3.5: mude a versão de uma instância com os seus mods — os que não existem para a nova versão são desativados, nada é apagado",
+    "Chegou com a 1.3.5: todos os mods de uma instância atualizados com um clique, e uma explicação quando o jogo falha, com o mod responsável para desativar antes de voltar a iniciar",
+    "Chegou com a 1.3.5: Perfil redesenhado, várias instâncias da mesma versão, cada uma na sua pasta, e servidores Paper, Purpur e Folia para lá dos 32 chunks",
+    "Mac: a aplicação está assinada por completo, para já não ser dada como «danificada», e as versões do jogo até à 1.18.2 já devem arrancar — ainda em beta: escreva-nos se algo correr mal"
   ]
 }
