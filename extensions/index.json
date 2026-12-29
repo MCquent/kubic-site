@@ -132,19 +132,19 @@
         "pt": "Editor de skins"
       },
       "description": {
-        "fr": "Peignez votre skin pixel par pixel, sur le modèle 3D ou à plat, puis appliquez-le à votre compte.",
-        "en": "Paint your skin pixel by pixel, on the 3D model or flat, then apply it to your account.",
-        "es": "Pinte su skin píxel a píxel, sobre el modelo 3D o en plano, y aplíquelo a su cuenta.",
-        "de": "Malen Sie Ihren Skin Pixel für Pixel, am 3D-Modell oder flach, und übernehmen Sie ihn für Ihr Konto.",
-        "it": "Dipingi il tuo skin pixel per pixel, sul modello 3D o in piano, poi applicalo al tuo account.",
-        "pt": "Pinte o seu skin píxel a píxel, no modelo 3D ou em plano, e aplique-o à sua conta."
+        "fr": "Peignez votre skin pixel par pixel, sur le modèle 3D ou sur le patron à plat, en grand et avec zoom, puis appliquez-le à votre compte.",
+        "en": "Paint your skin pixel by pixel, on the 3D model or on the flat pattern, enlarged and with zoom, then apply it to your account.",
+        "es": "Pinte su skin píxel a píxel, sobre el modelo 3D o sobre el patrón plano, en grande y con zoom, y aplíquelo a su cuenta.",
+        "de": "Malen Sie Ihren Skin Pixel für Pixel, am 3D-Modell oder auf dem flachen Schnittmuster, groß und mit Zoom, und übernehmen Sie ihn für Ihr Konto.",
+        "it": "Dipingi il tuo skin pixel per pixel, sul modello 3D o sul cartamodello piatto, in grande e con lo zoom, poi applicalo al tuo account.",
+        "pt": "Pinte o seu skin píxel a píxel, no modelo 3D ou no molde plano, em grande e com zoom, e aplique-o à sua conta."
       },
-      "version": "1.1.0",
+      "version": "1.2.0",
       "auteur": "Kubic",
       "icone": "icones/editeur-skin.png",
-      "fichier": "editeur-skin-1.1.0.kubicext",
-      "taille": 22320,
-      "sha256": "b005bca8f32a30b67032885e5aa3712f25208f00d70eef74a2e6b9289bc448ce",
+      "fichier": "editeur-skin-1.2.0.kubicext",
+      "taille": 48582,
+      "sha256": "f16692eae719000b4ee3be4a9b4520d8b2d88bb7437f7558d2f0693fed0934d3",
       "permissions": [
         "enregistrer",
         "skin",
